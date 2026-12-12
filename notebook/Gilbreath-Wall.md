@@ -2,7 +2,7 @@
 
 ## How a 64-bit word certifies a row 78 quadrillion rows down
 
-*Stephanie Prime (Old Well Labs) · December 2026*
+*Steph Prime (Old Well Labs) · steph@mishmesh.net · December 2026*
 
 *In this Markdown copy the pictures are not shown. Open Gilbreath-Wall.nb in Wolfram to see them. All 12 input cells were run in Wolfram 15.0.1; each takes under half a second.*
 

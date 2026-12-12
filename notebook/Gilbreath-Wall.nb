@@ -1,7 +1,7 @@
 Notebook[{
 Cell["Gilbreath's wall through 4 \:00d7 10\:00b9\:2078", "Title"],
 Cell["How a 64-bit word certifies a row 78 quadrillion rows down", "Subtitle"],
-Cell[TextData[{StyleBox["Stephanie Prime (Old Well Labs) \:00b7 December 2026", FontSlant -> "Italic"]}], "Text"],
+Cell[TextData[{StyleBox["Steph Prime (Old Well Labs) \:00b7 steph@mishmesh.net \:00b7 December 2026", FontSlant -> "Italic"]}], "Text"],
 Cell[TextData[{"Write the primes in a row. Under each neighbouring pair, write the absolute difference. Repeat. Gilbreath's conjecture says every row after the first starts with 1. It is still open."}], "Text"],
 Cell[TextData[{"The companion repository certifies it for every row through ", StyleBox["95,676,260,903,887,606", FontWeight -> "Bold"], " = \:03c0(4 \:00d7 10\:00b9\:2078) \:2212 1, which covers all primes below 4 \:00d7 10\:00b9\:2078. Lean checks the deduction. Ordinary programs check the arithmetic. This notebook shows the three ideas behind it, each with a small calculation that runs in seconds."}], "Text"],
 Cell[TextData[{StyleBox["Short version:", FontWeight -> "Bold"]}], "Text"],

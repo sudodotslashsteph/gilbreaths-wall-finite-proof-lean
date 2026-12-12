@@ -1,6 +1,6 @@
 # Gilbreath's wall, checked through the primes below 4 × 10¹⁸
 
-**Stephanie Prime** · [Old Well Labs](#credits) · December 2026 · MIT licence
+**Steph Prime** (<steph@mishmesh.net>) · [Old Well Labs](#credits) · December 2026 · MIT licence
 
 Write the primes in a row. Under each neighbouring pair, write the absolute difference. Repeat. **Gilbreath's conjecture** says that every row after the first starts with 1.
 
@@ -109,7 +109,7 @@ This is a certificate, not a direct computation of the triangle. It starts from 
 
 ## Credits
 
-**Stephanie Prime** (Old Well Labs) led this work. Old Well Labs gave permission for its release. The work is Stephanie's own, and Old Well Labs does not own it.
+**Steph Prime** (Old Well Labs, <steph@mishmesh.net>) led this work. Old Well Labs gave permission for its release. The work is Steph's own, and Old Well Labs does not own it.
 
 The computational campaign and the Lean development were carried out with **Astra**, an AI research collaborator (OpenAI Codex). Claude (Anthropic) reviewed the certificate, reran the replay and packaged this repository. Thanks to Jeff Sponaugle for publishing his data in a form that others can audit.
 

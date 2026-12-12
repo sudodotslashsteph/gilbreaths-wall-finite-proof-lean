@@ -3,8 +3,9 @@ message: "If you use this certificate, please cite it as below."
 title: "Gilbreath's wall, checked through the primes below 4 × 10^18: a Lean-verified finite certificate"
 authors:
   - family-names: Prime
-    given-names: Stephanie
+    given-names: Steph
     affiliation: Old Well Labs
+    email: steph@mishmesh.net
 date-released: 2026-12-12
 license: MIT
 repository-code: "https://github.com/sudodotslashsteph/gilbreaths-wall-finite-proof-lean"
