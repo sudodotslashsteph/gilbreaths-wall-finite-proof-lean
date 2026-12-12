@@ -2,25 +2,31 @@
 
 **Steph Prime** (<steph@mishmesh.net>) · [Old Well Labs](#credits) · December 2026 · MIT licence
 
-<steph>
-Special thanks to Matt Parker, of the YouTube channel "Numberphile", who profiled Gilbreath's conjecture in his video ["Gaps Between Prime Gaps - Numberphile"](https://www.youtube.com/watch?v=Iv293b0fy_o). At around 16 minutes in he presents a visualization of Gilbreath's that reduced the outputs to 0 and >0, producing an elementary automaton. My husband, Brandon, showed me this video and matched that the pattern was Rule 102. Without both of them, I wouldn't have even known Gilbreath's was a thing.
-</steph>
+`<steph>`
 
-<steph>
+Special thanks to Matt Parker, of the YouTube channel "Numberphile", who profiled Gilbreath's conjecture in his video ["Gaps Between Prime Gaps - Numberphile"](https://www.youtube.com/watch?v=Iv293b0fy_o). At around 16 minutes in he presents a visualization of Gilbreath's that reduced the outputs to 0 and >0, producing an elementary automaton. My husband, Brandon, showed me this video and matched that the pattern was Rule 102. Without both of them, I wouldn't have even known Gilbreath's was a thing.
+
+`</steph>`
+
+`<steph>`
+
 ## About the author
 I have a Comp Sci B.S. - but I am more on the practical side of things vs theoretical. So AI assistance from multiple models (OpenAI Astra 6, Claude Opus 5.5, Gemini Argon and Neon) has been utilized to present these findings in a way that I hope will be parseable by others.
 
 If it's cool to you, I have a website with some posts on CA too: https://mishmesh.net
-</steph>
 
-<steph>
+`</steph>`
+
+`<steph>`
+
 The AI models whose assistance I greatly appreciated and relied upon for formalization especially, in this project, include (in no particular order):
 
 - **Astra 6 and 6.2 from OpenAI**: This model did the heavy lifting of proving out the bits and pieces that made this possible and bringing it together.
 - **Opus 5.5 and Sonnet 5.5 from Claude**: Assisted with verifying findings and presenting them.
 - **Gemini Argon**: Important in early exploration of CA that enabled this, gave direct feedback on my raw notes and helped connect them to number theory and other areas of math.
 - **Gemini Neon**: Idea bouncing partner, found certain optimizations or extensions of ideas Astra and I presented.
-</steph>
+
+`</steph>`
 
 Write the primes in a row. Under each neighbouring pair, write the absolute difference. Repeat. **Gilbreath's conjecture** says that every row after the first starts with 1.
 
