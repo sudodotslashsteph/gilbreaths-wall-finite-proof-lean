@@ -1,0 +1,15 @@
+# Full replay, 12 Dec 2026, cloud container, 4 cores, Ubuntu, g++ -O3, Python 3.13.18, NumPy 2.5.3
+# sponaugle_resieve.py over 24 contiguous ranges: first last shards verified_residues core-seconds
+-622 10177 10800 7035033600 6073
+# sponaugle_verify.py SHARDS --target census
+{
+  "checked_windows": 7484453,
+  "smallest_weight": 12,
+  "first_weakest": {
+    "k": 325,
+    "l": 8656,
+    "word": "0104130244420600"
+  },
+  "diagonal_order_sha256": "bfda0010297acb9c6663a0818e5d1dae0baf14871a80bc5f714db97c92e35c41"
+}
+# identical to certificate/CENSUS-RESULT.json witnesses

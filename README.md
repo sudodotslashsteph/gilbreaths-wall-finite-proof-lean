@@ -64,7 +64,7 @@ How long it takes, on one ordinary core:
 |---|---|---|
 | `lean` | under 10 seconds | Lean 4.14.0 |
 | `quick` | about 3 minutes | `g++`, NumPy |
-| `full` | about 2 hours: about 0.6 s per prime neighborhood for the sieve, then a few minutes for the windows | 1 GB download, about 4 GB RAM |
+| `full` | about 1.7 core-hours: about 0.6 s per prime neighborhood for the sieve, then seconds for the windows. Split it across cores with `--first`/`--last`. | 887 MB of shards, about 4 GB RAM |
 | `inputs` | minutes, mostly download time | about 340 MB from the original publishers |
 | `ranks` | about 1 minute per center with 4 threads near 4 × 10¹⁸, so roughly a week of CPU for all 10,800 | primecount |
 
@@ -74,7 +74,7 @@ bash replay.sh inputs path/to/inputs      # fetch and audit the published tables
 bash replay.sh ranks path/to/shards 8     # optional: recount all 10,800 prime ranks (needs primecount; days of CPU)
 ```
 
-An independent rerun of the full replay for this release is in progress, and this section will record its result. As a spot check, primecount's Gourdon algorithm recounted π(4 × 10¹⁸) and the ranks of 34 centers spread across the range, and all agreed with the stored values ([log](certificate/spot-checks/gourdon-rank-spotcheck.txt)). Deléglise–Rivat was the algorithm used for the production audit.
+For this release the full replay was rerun from scratch on a separate machine (12 Dec 2026, 4 cores). The independent sieve reproduced all 7,035,033,600 residue bits in all 10,800 shards, in 1.7 core-hours. The witness check then confirmed all 7,484,453 windows in 8 seconds, with the same weakest window and the same digest as the certificate ([log](certificate/spot-checks/full-replay-2026-12-12.txt)). As a spot check, primecount's Gourdon algorithm recounted π(4 × 10¹⁸) and the ranks of 34 centers spread across the range, and all agreed with the stored values ([log](certificate/spot-checks/gourdon-rank-spotcheck.txt)). Deléglise–Rivat was the algorithm used for the production audit.
 
 ## Wolfram notebook
 
