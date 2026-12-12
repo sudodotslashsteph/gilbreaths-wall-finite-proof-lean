@@ -4,7 +4,7 @@
 
 *Stephanie Prime (Old Well Labs) · December 2026*
 
-*In this Markdown copy the pictures are not shown. Open Gilbreath-Wall.nb in Wolfram to see them.*
+*In this Markdown copy the pictures are not shown. Open Gilbreath-Wall.nb in Wolfram to see them. All 12 input cells were run in Wolfram 15.0.1; each takes under half a second.*
 
 Write the primes in a row. Under each neighbouring pair, write the absolute difference. Repeat. Gilbreath's conjecture says every row after the first starts with 1. It is still open.
 
@@ -106,7 +106,7 @@ The repository's independent sieve rebuilds all 64 words this way, and all 7,035
 ## 6. What the certificate says
 
 ```wl
-Grid[{{"Last row certified", "95,676,260,903,887,606 = \[Pi](4\[Times]10^18) \[Minus] 1"}, {"Largest prime gap in range", "1,476 (after 1,425,172,824,437,699,411)"}, {"Stride q", "2^43"}, {"Tiers \[Times] blocks", "736 \[Times] 10,178"}, {"Prime neighborhoods", "10,800 \[Times] 651,392 primes"}, {"Windows checked", "7,484,453, all non-empty"}, {"Fewest odd cells", "12 of 64"}, {"Lean theorem", "Gilbreath.SponaugleGap1476.census_wall"}}, Alignment -> Left, Frame -> All, FrameStyle -> GrayLevel[0.8], Background -> {None, {GrayLevel[0.96], None}}]
+Grid[{{"Last row certified", "95,676,260,903,887,606 = \[Pi](4\[Times]10^18) \[Minus] 1"}, {"Largest prime gap in range", "1,476 (after 1,425,172,824,437,699,411)"}, {"Stride q", "2^43"}, {"Tiers \[Times] blocks", "736 \[Times] 10,178"}, {"Prime neighborhoods", "10,800 \[Times] 651,392 primes"}, {"Windows checked", "7,484,453, all non-empty"}, {"Fewest odd cells", "12 of 64"}, {"Lean theorem", "Gilbreath.SponaugleGap1476.census_wall"}}, Alignment -> Left, Frame -> All, FrameStyle -> GrayLevel[0.8], Background -> {None, {GrayLevel[0.96], None}}, BaseStyle -> {Black, FontFamily -> "Arial", 12}, Spacings -> {1.5, 0.8}]
 ```
 
 The deduction rests on three published inputs: Jeff Sponaugle's direct computation of the triangle for every prime below 2.4 × 10¹⁷, the Oliveira e Silva–Herzog–Pardi prime gap census, and their prime counts to 4 × 10¹⁸. The repository's README lists exactly what Lean proves and what the programs check.
