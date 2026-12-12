@@ -1,7 +1,13 @@
-"""Convert Gilbreath-Wall.md into a Wolfram notebook, Gilbreath-Wall.nb.
+"""Convert Gilbreath-Wall.md into a Wolfram notebook, Gilbreath-Wall.nb, ready for Wolfram Community.
 
-Input cells are written as plain strings. They evaluate as typed; in the
-notebook, Cell > Convert To > StandardForm turns them into formatted boxes.
+Wolfram Community conventions (Staff Picks, Dec 2026): the post title and author line come
+from the post itself, so the notebook has no Title or Subtitle cell and no byline. It opens
+with a short italic abstract between two rules, then Section cells. A featured image goes in
+the post above the embedded notebook, and the .nb is attached for download.
+
+Markdown mapping: "# " is the post title and is skipped; the first "## " line becomes the
+italic abstract; "*...*" lines before the first section (bylines, notes) are skipped;
+later "## " lines are Section cells. Input cells are plain strings that evaluate as typed.
 Image lines are skipped, since the notebook draws its own pictures.
 Run with Python 3.10+: python3 md_to_nb.py
 """
@@ -12,6 +18,13 @@ HERE = Path(__file__).resolve().parent
 SOURCE = HERE / "Gilbreath-Wall.md"
 TARGET = HERE / "Gilbreath-Wall.nb"
 ORANGE = "RGBColor[0.957, 0.447, 0.188]"
+ABSTRACT = ('CellFrame -> {{0, 0}, {1, 1}}, CellFrameColor -> GrayLevel[0.75], '
+            'CellFrameMargins -> {{0, 0}, {10, 10}}, CellMargins -> {{66, 10}, {14, 14}}')
+
+
+def seen_section_text(cells: list[str]) -> bool:
+    """True once the first Section cell exists."""
+    return any(c.endswith('"Section"]') for c in cells)
 
 
 def wl_string(text: str) -> str:
@@ -89,14 +102,15 @@ def convert(markdown: str) -> str:
             style = "Input" if lang == "wl" else "Program"
             cells.append(f"Cell[{wl_string(chr(10).join(body))}, \"{style}\"]")
         elif line.startswith("# "):
-            flush()
-            cells.append(f"Cell[{wl_string(line[2:])}, \"Title\"]")
+            flush()  # the post title is set on Community, not in the notebook
         elif line.startswith("## "):
             flush()
             head = line[3:]
-            style = "Section" if seen_subtitle or head[:1].isdigit() else "Subtitle"
+            if seen_subtitle or head[:1].isdigit():
+                cells.append(f"Cell[{wl_string(head)}, \"Section\"]")
+            else:  # the subtitle becomes the italic abstract that opens the post
+                cells.append(f"Cell[{text_data(head)}, \"Text\", FontSlant -> \"Italic\", {ABSTRACT}]")
             seen_subtitle = True
-            cells.append(f"Cell[{wl_string(head)}, \"{style}\"]")
         elif line.startswith("- "):
             flush()
             cells.append(f"Cell[{text_data(line[2:])}, \"Item\"]")
@@ -106,6 +120,8 @@ def convert(markdown: str) -> str:
                          f"CellFrameColor -> {ORANGE}, CellFrameMargins -> {{{{12, 8}}, {{6, 6}}}}]")
         elif line.startswith("!["):
             flush()
+        elif not seen_section_text(cells) and line.startswith("*") and line.rstrip().endswith("*"):
+            flush()  # byline or note before the first section: Community shows the author
         elif line.strip() == "":
             flush()
         else:

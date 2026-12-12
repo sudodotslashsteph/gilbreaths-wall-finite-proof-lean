@@ -1,6 +1,6 @@
 # Gilbreath's wall through 4 × 10¹⁸
 
-## How a 64-bit word certifies a row 78 quadrillion rows down
+## Every row of Gilbreath's prime triangle through π(4 × 10¹⁸) − 1 starts with 1. This notebook shows how a Lean proof, a parity trick from cellular automata and 7.5 million 64-bit words certify it, with small calculations you can run in seconds.
 
 *Steph Prime (Old Well Labs) · steph@mishmesh.net · December 2026*
 
@@ -111,4 +111,4 @@ Grid[{{"Last row certified", "95,676,260,903,887,606 = \[Pi](4\[Times]10^18) \[M
 
 The deduction rests on three published inputs: Jeff Sponaugle's direct computation of the triangle for every prime below 2.4 × 10¹⁷, the Oliveira e Silva–Herzog–Pardi prime gap census, and their prime counts to 4 × 10¹⁸. The repository's README lists exactly what Lean proves and what the programs check.
 
-Code, proofs and data: [github.com/sudodotslashsteph/gilbreaths-wall-finite-proof-lean](https://github.com/sudodotslashsteph/gilbreaths-wall-finite-proof-lean)
+Code, proofs and data: [github.com/sudodotslashsteph/gilbreaths-wall-finite-proof-lean](https://github.com/sudodotslashsteph/gilbreaths-wall-finite-proof-lean). Questions and corrections are welcome here or at steph@mishmesh.net.

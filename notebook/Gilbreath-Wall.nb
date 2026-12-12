@@ -1,10 +1,7 @@
 Notebook[{
-Cell["Gilbreath's wall through 4 \:00d7 10\:00b9\:2078", "Title"],
-Cell["How a 64-bit word certifies a row 78 quadrillion rows down", "Subtitle"],
-Cell[TextData[{StyleBox["Steph Prime (Old Well Labs) \:00b7 steph@mishmesh.net \:00b7 December 2026", FontSlant -> "Italic"]}], "Text"],
+Cell[TextData[{"Every row of Gilbreath's prime triangle through \:03c0(4 \:00d7 10\:00b9\:2078) \:2212 1 starts with 1. This notebook shows how a Lean proof, a parity trick from cellular automata and 7.5 million 64-bit words certify it, with small calculations you can run in seconds."}], "Text", FontSlant -> "Italic", CellFrame -> {{0, 0}, {1, 1}}, CellFrameColor -> GrayLevel[0.75], CellFrameMargins -> {{0, 0}, {10, 10}}, CellMargins -> {{66, 10}, {14, 14}}],
 Cell[TextData[{"Write the primes in a row. Under each neighbouring pair, write the absolute difference. Repeat. Gilbreath's conjecture says every row after the first starts with 1. It is still open."}], "Text"],
 Cell[TextData[{"The companion repository certifies it for every row through ", StyleBox["95,676,260,903,887,606", FontWeight -> "Bold"], " = \:03c0(4 \:00d7 10\:00b9\:2078) \:2212 1, which covers all primes below 4 \:00d7 10\:00b9\:2078. Lean checks the deduction. Ordinary programs check the arithmetic. This notebook shows the three ideas behind it, each with a small calculation that runs in seconds."}], "Text"],
-Cell[TextData[{StyleBox["Short version:", FontWeight -> "Bold"]}], "Text"],
 Cell[TextData[{StyleBox["Parity is a cellular automaton.", FontWeight -> "Bold"], " Mod 2, the triangle is elementary rule 102."}], "Item"],
 Cell[TextData[{StyleBox["Powers of two let you jump.", FontWeight -> "Bold"], " Row t of that automaton is an XOR over the binary submasks of t, so far-away rows cost almost nothing."}], "Item"],
 Cell[TextData[{StyleBox["One odd cell lowers a cap.", FontWeight -> "Bold"], " If a window's heights are at most h + 1 and one ancestor is odd and at most h, every descendant is at most h. Repeat 736 times and the cap reaches 1."}], "Item"],
@@ -37,7 +34,7 @@ Cell[TextData[{"The repository's independent sieve rebuilds all 64 words this wa
 Cell["6. What the certificate says", "Section"],
 Cell["Grid[{{\"Last row certified\", \"95,676,260,903,887,606 = \\[Pi](4\\[Times]10^18) \\[Minus] 1\"}, {\"Largest prime gap in range\", \"1,476 (after 1,425,172,824,437,699,411)\"}, {\"Stride q\", \"2^43\"}, {\"Tiers \\[Times] blocks\", \"736 \\[Times] 10,178\"}, {\"Prime neighborhoods\", \"10,800 \\[Times] 651,392 primes\"}, {\"Windows checked\", \"7,484,453, all non-empty\"}, {\"Fewest odd cells\", \"12 of 64\"}, {\"Lean theorem\", \"Gilbreath.SponaugleGap1476.census_wall\"}}, Alignment -> Left, Frame -> All, FrameStyle -> GrayLevel[0.8], Background -> {None, {GrayLevel[0.96], None}}, BaseStyle -> {Black, FontFamily -> \"Arial\", 12}, Spacings -> {1.5, 0.8}]", "Input"],
 Cell[TextData[{"The deduction rests on three published inputs: Jeff Sponaugle's direct computation of the triangle for every prime below 2.4 \:00d7 10\:00b9\:2077, the Oliveira e Silva\:2013Herzog\:2013Pardi prime gap census, and their prime counts to 4 \:00d7 10\:00b9\:2078. The repository's README lists exactly what Lean proves and what the programs check."}], "Text"],
-Cell[TextData[{"Code, proofs and data: ", ButtonBox["github.com/sudodotslashsteph/gilbreaths-wall-finite-proof-lean", BaseStyle -> "Hyperlink", ButtonData -> {URL["https://github.com/sudodotslashsteph/gilbreaths-wall-finite-proof-lean"], None}]}], "Text"]
+Cell[TextData[{"Code, proofs and data: ", ButtonBox["github.com/sudodotslashsteph/gilbreaths-wall-finite-proof-lean", BaseStyle -> "Hyperlink", ButtonData -> {URL["https://github.com/sudodotslashsteph/gilbreaths-wall-finite-proof-lean"], None}], ". Questions and corrections are welcome here or at steph@mishmesh.net."}], "Text"]
 },
 WindowSize -> {960, 1000},
 StyleDefinitions -> "Default.nb"
