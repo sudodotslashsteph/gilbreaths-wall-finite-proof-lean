@@ -1,0 +1,29 @@
+{
+  "completed_utc": "2026-12-12T12:16:58.854707+00:00",
+  "evidence": {
+    "centers": 10800,
+    "code": {
+      "finish.py": "efd0f1e2c4e16108ac3cb77d9ac4ce3ca3750c412700926d3ba5304205037950",
+      "sponaugle_grid.py": "02bc8c1c08a71b1945aad7508a0dff993162c52a601850b65aae1cd7afda74c8",
+      "sponaugle_shards.py": "bd277ab195e2a1b941772c4abacb9e95d379714207978948ee51e17584382c8f",
+      "sponaugle_verify.py": "a6396c21ecba484c19980920e30f581b702960c9db5d478e683d2ce35fbdac83"
+    },
+    "pilot_anchors": [
+      1178,
+      4778,
+      8378
+    ],
+    "plan_sha256": "9c447301fa31eb582fc4d44c14370d1454508cdd8deaf81ab1bc88a9c0641e21",
+    "shard_index_sha256": "ff3d96d996a87d8de61bdd7f8ec6a12800c0486118dfe2df2763a17530cb8a3b"
+  },
+  "result": {
+    "checked_windows": 7484453,
+    "diagonal_order_sha256": "bfda0010297acb9c6663a0818e5d1dae0baf14871a80bc5f714db97c92e35c41",
+    "first_weakest": {
+      "k": 325,
+      "l": 8656,
+      "word": "0104130244420600"
+    },
+    "smallest_weight": 12
+  }
+}

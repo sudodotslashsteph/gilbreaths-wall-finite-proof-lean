@@ -1,0 +1,44 @@
+{
+  "completed_utc": "2026-12-11T16:35:28.145776+00:00",
+  "evidence": {
+    "1d15.txt.gz": "60b1a2f0fc6df08fafe2072d4af5242141f4f09ed1620485c83535cf50cfba6e",
+    "DyadicParity.lean": "9f447800dde10d4517cf885f1fddb4dfa584d24dc13e6f268388d10271d80adc",
+    "GilbreathCore.lean": "279669ebddda03f1e9e854309cbcde2546dadc0ee4efa1f82058ec7621dc6db7",
+    "RemoteRectangle.lean": "73efe29ec2b98b82d4830ce122f7e7a0b5918a53276c7f1edde161d0724dad65",
+    "SponaugleGap1476.lean": "b204028255ee41df2ce6a871b74a9f41af0f55dbc7c61d28e7f6edf5e998156f",
+    "TierAdvance.lean": "0ec7d38f5b998d4338e0b949a41016d7a5338a198937b604bed22dc1dac08c11",
+    "lean": "/workspace/pr7-lean-review/lean-4.14.0-linux/bin/lean",
+    "lean_sha256": "eacf754d25ae86ea076882a34b9444f2485659d9df4266b821443b28ca95a215",
+    "sponaugle-2026-12-10.sha256": "4b96dc31c7a42653c4d73f118b333aa01ed4f4b6c806648d296a355c14e4ccdb",
+    "sponaugle-ledger-result.json": "b5a66ee76d40bb2f01ec511eac80ba9c3dbf9e56bfc6eda3389e44872db94413",
+    "sponaugle_grid.py": "02bc8c1c08a71b1945aad7508a0dff993162c52a601850b65aae1cd7afda74c8",
+    "sponaugle_ledger.py": "42e869df94261b911982190e91715b876db7717c31f88742f6522b2db657b849",
+    "t0.txt.gz": "7227a85c31cbfc16e4bbd5588d4b3bb1a9c11e360d558745cc55e73b9f5d11b7",
+    "verified-2.4e17.audit.txt": "c511a0b16e07c55094a45c20ba092ac811d64bbe83137724c040d31b292e3e36",
+    "verified-2.4e17.report.txt": "0a6ca54e37282ba58f83891176c73db9a7d51d9b5cd85871fc29d6a1982d41b9"
+  },
+  "result": {
+    "global_maximum_gap": 1476,
+    "inherited_evidence": "Published gap/count census, Sponaugle depth calculations and head-of-triangle check at the dated cut.",
+    "launch_maximum_gap": 1248,
+    "lean_theorem": "Gilbreath.SponaugleGap1476.census_wall",
+    "lean_version": "Lean (version 4.14.0, x86_64-unknown-linux-gnu, commit 410fab728470, Release)",
+    "ledger": {
+      "contiguous_units": 2400000,
+      "input_bound": 240000000000000000,
+      "largest_reported_gap": 1248,
+      "last_reported_row_above_two": 1198,
+      "lower_prime_of_largest_gap": 218034721194214273,
+      "manifest_sha256": "4b96dc31c7a42653c4d73f118b333aa01ed4f4b6c806648d296a355c14e4ccdb",
+      "ordinary_binary_interior_row": 1199,
+      "prime_count": 6155058500885866,
+      "prime_count_checkpoints": 11400,
+      "snapshot_utc": "2026-12-10T01:58:00Z",
+      "source": "https://sponaugle.com/math/gilbreath/verification.html",
+      "unit_logs": 24
+    },
+    "normalized_binary_cut_row": 1199,
+    "prime_count_through_4e18": 95676260903887607,
+    "published_head_checked_through_row": 2113
+  }
+}

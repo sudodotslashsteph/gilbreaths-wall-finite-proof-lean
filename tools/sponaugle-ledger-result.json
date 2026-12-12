@@ -1,0 +1,14 @@
+{
+  "snapshot_utc": "2026-12-10T01:58:00Z",
+  "source": "https://sponaugle.com/math/gilbreath/verification.html",
+  "manifest_sha256": "4b96dc31c7a42653c4d73f118b333aa01ed4f4b6c806648d296a355c14e4ccdb",
+  "unit_logs": 24,
+  "contiguous_units": 2400000,
+  "input_bound": 240000000000000000,
+  "prime_count": 6155058500885866,
+  "prime_count_checkpoints": 11400,
+  "largest_reported_gap": 1248,
+  "lower_prime_of_largest_gap": 218034721194214273,
+  "last_reported_row_above_two": 1198,
+  "ordinary_binary_interior_row": 1199
+}

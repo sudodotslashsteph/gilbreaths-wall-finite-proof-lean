@@ -1,0 +1,42 @@
+{
+  "completed_utc": "2026-12-12T12:16:58.855742+00:00",
+  "evidence": {
+    "collection.json": "0b3a130f99cd03dd5ec14b9c27bd831bf91656abcd81cc6dcfa40e1165b3aa28",
+    "published-inputs.json": "01d5ea76af8db28253445c64a78080e10135191bcd6f3e25f8aa919c1afb9be0",
+    "resieve.json": "29560848b8909a44300bc0e9b9bfdf45f89b1b41503ad27d61383d65a4f039e4",
+    "witnesses.json": "2587e67cc552f68f82bb77f5854e2a4b52f3e55543c8e0955ddc39694353bb66"
+  },
+  "result": {
+    "collection": {
+      "centers": 10800,
+      "pilot_anchors": [
+        1178,
+        4778,
+        8378
+      ],
+      "plan_sha256": "9c447301fa31eb582fc4d44c14370d1454508cdd8deaf81ab1bc88a9c0641e21",
+      "shard_index_sha256": "ff3d96d996a87d8de61bdd7f8ec6a12800c0486118dfe2df2763a17530cb8a3b"
+    },
+    "deduction": "The leftmost ordinary absolute difference equals 1 for every row 1 through 95,676,260,903,887,606, under the documented arithmetic inputs.",
+    "inherited_evidence": "Published gap/count census, Sponaugle depth calculations and head-of-triangle check at the dated cut.",
+    "ordinary_wall_first_row": 1,
+    "ordinary_wall_last_row": 95676260903887606,
+    "prime_value_cutoff": 4000000000000000000,
+    "residue_audit": {
+      "centers": 10800,
+      "ranges": 43,
+      "verified_residues": 7035033600
+    },
+    "scope": "Lean proves the conditional induction. The prime ranks, residue bits, published data and witness evaluations are checked by external programs.",
+    "witnesses": {
+      "checked_windows": 7484453,
+      "diagonal_order_sha256": "bfda0010297acb9c6663a0818e5d1dae0baf14871a80bc5f714db97c92e35c41",
+      "first_weakest": {
+        "k": 325,
+        "l": 8656,
+        "word": "0104130244420600"
+      },
+      "smallest_weight": 12
+    }
+  }
+}

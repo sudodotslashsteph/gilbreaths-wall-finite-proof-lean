@@ -1,0 +1,28 @@
+{
+  "completed_utc": "2026-12-12T12:16:58.849590+00:00",
+  "evidence": {
+    "centers": 10800,
+    "code": {
+      "census_collect.py": "9df93e00136a379a6a3b911c1aebd3cf0019abdbcba50977fb45752330791822",
+      "finish.py": "efd0f1e2c4e16108ac3cb77d9ac4ce3ca3750c412700926d3ba5304205037950",
+      "sponaugle_grid.py": "02bc8c1c08a71b1945aad7508a0dff993162c52a601850b65aae1cd7afda74c8",
+      "sponaugle_resieve": "fe22a4f97fb79e41f7114110e258be6ae35026d58f8051d1401db662c7fe030a",
+      "sponaugle_resieve.cpp": "1cc0dba8ef8e86f58ab6c1c9d24e9cf25f02d62c11f0072d9502109920dde67e",
+      "sponaugle_resieve.py": "10656c57cceee3bac6f5fc48a06190cc1b2f24d01559961f69b7b20b83d1138c",
+      "sponaugle_shards.py": "bd277ab195e2a1b941772c4abacb9e95d379714207978948ee51e17584382c8f"
+    },
+    "pilot_anchors": [
+      1178,
+      4778,
+      8378
+    ],
+    "plan_sha256": "9c447301fa31eb582fc4d44c14370d1454508cdd8deaf81ab1bc88a9c0641e21",
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "shard_index_sha256": "ff3d96d996a87d8de61bdd7f8ec6a12800c0486118dfe2df2763a17530cb8a3b"
+  },
+  "result": {
+    "centers": 10800,
+    "ranges": 43,
+    "verified_residues": 7035033600
+  }
+}

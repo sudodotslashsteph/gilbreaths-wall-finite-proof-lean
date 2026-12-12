@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this certificate, please cite it as below."
+title: "Gilbreath's wall, checked through the primes below 4 × 10^18: a Lean-verified finite certificate"
+authors:
+  - family-names: Prime
+    given-names: Stephanie
+    affiliation: Old Well Labs
+date-released: 2026-12-12
+license: MIT
+repository-code: "https://github.com/sudodotslashsteph/gilbreaths-wall-finite-proof-lean"
+keywords:
+  - Gilbreath's conjecture
+  - prime numbers
+  - Lean 4
+  - cellular automata
+  - certificate
+abstract: >-
+  A finite certificate that the leftmost entry of every row 1 through
+  95,676,260,903,887,606 = π(4 × 10^18) − 1 of Gilbreath's prime difference
+  triangle equals 1. Lean 4 checks the deduction; independent programs check
+  the prime residues and all 7,484,453 parity windows.

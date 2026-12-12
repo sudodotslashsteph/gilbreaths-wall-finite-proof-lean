@@ -1,0 +1,16 @@
+{
+  "completed_utc": "2026-12-12T12:16:58.076198+00:00",
+  "evidence": {
+    "centers": 10800,
+    "pilot_anchors": [
+      1178,
+      4778,
+      8378
+    ],
+    "plan_sha256": "9c447301fa31eb582fc4d44c14370d1454508cdd8deaf81ab1bc88a9c0641e21",
+    "shard_index_sha256": "ff3d96d996a87d8de61bdd7f8ec6a12800c0486118dfe2df2763a17530cb8a3b"
+  },
+  "result": {
+    "validated_centers": 10800
+  }
+}

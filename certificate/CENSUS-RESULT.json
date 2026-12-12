@@ -1,0 +1,17 @@
+{
+  "centers": 10800,
+  "ordinary_wall_first_row": 1,
+  "ordinary_wall_last_row": 95676260903887606,
+  "prime_value_cutoff": 4000000000000000000,
+  "verified_residues": 7035033600,
+  "witnesses": {
+    "checked_windows": 7484453,
+    "diagonal_order_sha256": "bfda0010297acb9c6663a0818e5d1dae0baf14871a80bc5f714db97c92e35c41",
+    "first_weakest": {
+      "k": 325,
+      "l": 8656,
+      "word": "0104130244420600"
+    },
+    "smallest_weight": 12
+  }
+}
