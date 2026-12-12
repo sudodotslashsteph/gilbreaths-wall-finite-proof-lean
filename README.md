@@ -56,7 +56,7 @@ The [certificate](certificate/certificate.json) and its four evidence files reco
 
 ## Full replay
 
-The 10,800 prime-neighborhood shards are 887 MB. They are not stored in git. Download them from the release, then run
+The 10,800 prime-neighborhood shards are 887 MB. They are not stored in git, and a release with the shard archive is coming. Once you have the shards, run
 
 How long it takes, on one ordinary core:
 
@@ -74,7 +74,7 @@ bash replay.sh inputs path/to/inputs      # fetch and audit the published tables
 bash replay.sh ranks path/to/shards 8     # optional: recount all 10,800 prime ranks (needs primecount; days of CPU)
 ```
 
-The full replay was rerun from scratch on a separate 4-core machine for this release. Its output matched the certificate exactly. As a spot check, primecount's Gourdon algorithm recounted π(4 × 10¹⁸) and the ranks of 34 centers spread across the range, and all agreed with the stored values ([log](certificate/spot-checks/gourdon-rank-spotcheck.txt)). Deléglise–Rivat was the algorithm used for the production audit.
+An independent rerun of the full replay for this release is in progress, and this section will record its result. As a spot check, primecount's Gourdon algorithm recounted π(4 × 10¹⁸) and the ranks of 34 centers spread across the range, and all agreed with the stored values ([log](certificate/spot-checks/gourdon-rank-spotcheck.txt)). Deléglise–Rivat was the algorithm used for the production audit.
 
 ## Wolfram notebook
 
