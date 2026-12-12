@@ -56,7 +56,7 @@ The [certificate](certificate/certificate.json) and its four evidence files reco
 
 ## Full replay
 
-The 10,800 prime-neighborhood shards are 887 MB. They are not stored in git, and a release with the shard archive is coming. Once you have the shards, run
+The 10,800 prime-neighborhood shards are 887 MB and are not stored in git. Download [`gilbreath-census-shards.zip`](https://github.com/sudodotslashsteph/gilbreaths-wall-finite-proof-lean/releases/tag/census-4e18-v1) from the release (886,506,798 bytes, SHA-256 `796466767e38f2bbdc402d8535cc5fabb670b10a7815eca1524f72cc116b0e7a`). Unzip it in the repository root, which creates `shards/`. [`certificate/SHARDS.SHA256SUMS`](certificate/SHARDS.SHA256SUMS) lists every shard's digest. Then run
 
 How long it takes, on one ordinary core:
 
@@ -69,7 +69,7 @@ How long it takes, on one ordinary core:
 | `ranks` | about 1 minute per center with 4 threads near 4 × 10¹⁸, so roughly a week of CPU for all 10,800 | primecount |
 
 ```sh
-bash replay.sh full path/to/shards        # independent sieve of all shards + all 7,484,453 windows
+bash replay.sh full shards                # independent sieve of all shards + all 7,484,453 windows
 bash replay.sh inputs path/to/inputs      # fetch and audit the published tables and Sponaugle's logs (~340 MB)
 bash replay.sh ranks path/to/shards 8     # optional: recount all 10,800 prime ranks (needs primecount; days of CPU)
 ```
