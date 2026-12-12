@@ -1,4 +1,4 @@
-# Gilbreath's wall, checked through the primes below 4 × 10¹⁸
+# A Lean-checked certificate that Gilbreath's conjecture holds for all primes below 4 × 10¹⁸
 
 **Steph Prime** (<steph@mishmesh.net>) · [Old Well Labs](#credits) · December 2026 · MIT licence
 
