@@ -2,22 +2,23 @@
 
 **Steph Prime** (<steph@mishmesh.net>) · [Old Well Labs](#credits) · December 2026 · MIT licence
 
-`<steph>`
+**Contents:** [Notes from the Author](#notes-from-the-author) · [The result](#the-result) · [The Rule 102 connection](#the-rule-102-connection) · [Try it in three minutes](#try-it-in-three-minutes) · [How the certificate works](#how-the-certificate-works) · [What is proved, and what is computed](#what-is-proved-and-what-is-computed) · [Full replay](#full-replay) · [Wolfram notebook](#wolfram-notebook) · [Prior work](#prior-work) · [Repository map](#repository-map) · [Credits](#credits) · [Licence](#licence)
 
-Special thanks to Matt Parker, of the YouTube channel "Numberphile", who profiled Gilbreath's conjecture in his video ["Gaps Between Prime Gaps - Numberphile"](https://www.youtube.com/watch?v=Iv293b0fy_o). At around 16 minutes in he presents a visualization of Gilbreath's that reduced the outputs to 0 and >0, producing an elementary automaton. My husband, Brandon, showed me this video and matched that the pattern was Rule 102. Without both of them, I wouldn't have even known Gilbreath's was a thing.
-
-`</steph>`
+## Notes from the Author
 
 `<steph>`
 
-## About the author
+This repo shows an alternative to using brute force calculation to create a lean certificate validating Gilbreath's for all primes below 4x10^18. It leans heavily on Rule 102 (something I credit Matt Parker from Numberphile for connecting to this in his Dec. 5 "Gaps between Gaps" video! I recommend Cellular automata enthusiasts [jump right to 15 minutes in](https://www.youtube.com/watch?v=Iv293b0fy_o&t=15m) to see.)
+
+The most interesting thing to me about building this proof, is that it allowed for computation to be scaled out horizontally, by sharding, making it a great fit for spot instances or other batch processing. This particular one (which started from Jeff Sponaugle's latest published row to save me some money), finished overnight on about a dozen c9gs on AWS.
+
+So not a surprising result, but hope the methodology is interesting to some!
+
+Special thanks to Matt Parker, of the YouTube channel "Numberphile", who profiled Gilbreath's conjecture in his video ["Gaps Between Prime Gaps - Numberphile"](https://www.youtube.com/watch?v=Iv293b0fy_o). At around 15 minutes in he presents a visualization of Gilbreath's that reduced the outputs to 0 and >0, producing an elementary automaton. My husband, Brandon, showed me this video and matched that the pattern was Rule 102. Without both of them, I wouldn't have even known Gilbreath's was a thing.
+
+### About the author
+
 I have a Comp Sci B.S. - but I am more on the practical side of things vs theoretical. So AI assistance from multiple models (OpenAI Astra 6, Claude Opus 5.5, Gemini Argon and Neon) has been utilized to present these findings in a way that I hope will be parseable by others.
-
-If it's cool to you, I have a website with some posts on CA too: https://mishmesh.net
-
-`</steph>`
-
-`<steph>`
 
 The AI models whose assistance I greatly appreciated and relied upon for formalization especially, in this project, include (in no particular order):
 
@@ -27,6 +28,8 @@ The AI models whose assistance I greatly appreciated and relied upon for formali
 - **Gemini Neon**: Idea bouncing partner, found certain optimizations or extensions of ideas Astra and I presented.
 
 `</steph>`
+
+## The result
 
 Write the primes in a row. Under each neighbouring pair, write the absolute difference. Repeat. **Gilbreath's conjecture** says that every row after the first starts with 1.
 
@@ -44,14 +47,37 @@ This repository holds a finite certificate for that statement on every row from 
 | Weakest window | 12 odd cells out of 64 (tier 325, block 8,656) |
 | [Certificate](certificate/certificate.json) | SHA-256 `b94304db8e8a4b6280e9dcb050e78bb45e41333914501f478d555c96f9b9d3e4` |
 
+## The Rule 102 connection
+
+Halve everything first: use (p − 1)/2 for the odd primes, so every gap becomes half as big. Now draw each cell of the difference triangle as white if it is 0 and teal if it is more than 0. This is the picture Matt Parker shows in the Numberphile video. It looks like an elementary cellular automaton, and it is one: **Rule 102**, where each new cell is the cell above it XOR the cell above and to the right.
+
+![Left: the difference triangle of the halved primes, drawn as 0 vs more than 0. Right: Rule 102 run from the parities of the top row alone. Apart from a few cells near the top, where a number is 2 or more, the two pictures are identical.](figures/rule102.png)
+
+Why it works: for whole numbers, |a − b| and a XOR b always have the same parity. So the **parity** of the triangle is exactly Rule 102, all the way down, with no exceptions. The 0-vs-more picture is the same thing wherever the triangle holds only 0s and 1s, which is almost everywhere after the first few rows. The orange cells on the left are the only places they differ.
+
+That matters because Rule 102 is linear, and linear rules have a shortcut. Run it for t rows and a cell becomes the XOR of the top-row cells j with C(t, j) odd, which is Pascal's triangle mod 2. At a power of two, t = 2ᵏ, all the middle binomial coefficients are even, and only two inputs survive: the cell directly above and the one 2ᵏ to its right.
+
+![Pascal's triangle mod 2. Each row t shows which top-row cells a Rule 102 cell depends on after t steps. At t = 1, 2, 4, 8, 16, 32 only the two ends remain.](figures/dyadic-jump.png)
+
+The certificate uses this jump with 2ᵏ = 2⁴³, about 8.8 trillion rows at a time. To learn the parity of a cell 77,994,956,827,918,336 rows down, it never builds the triangle. Applying the jump a few times over, it reads 64 prime residues spaced at multiples of 2⁴³, and XORs them. Each prime neighborhood can be computed independently of the others, so the work splits into shards that can run on as many machines as you like. Below, step 2 is this idea, and steps 1 and 3 turn parities into the wall of 1s.
+
 ## Try it in three minutes
 
-You need Linux or WSL with `g++`, Python 3.10+ and NumPy. For the formal part, install [Lean 4.14.0](https://github.com/leanprover/lean4/releases/tag/v4.14.0) (or `elan toolchain install leanprover/lean4:v4.14.0`).
+You need Linux or WSL with `g++`, Python 3.10+ and NumPy. For the formal part, install [Lean 4.14.0](https://github.com/leanprover/lean4/releases/tag/v4.14.0) (or `elan toolchain install leanprover/lean4:v4.14.0`). The Lean files use only Lean's core library, with no Mathlib, so there is no long dependency build.
 
 ```sh
 bash replay.sh lean    # Lean checks the deduction, prints the statement and its axioms (seconds)
 bash replay.sh quick   # re-sieves the 64 prime neighborhoods behind the weakest window and rebuilds it
 ```
+
+The last lines of `replay.sh lean` should read:
+
+```text
+'Gilbreath.SponaugleGap1476.census_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean 4.14.0 checked Gilbreath.SponaugleGap1476.census_wall.
+```
+
+These are Lean's three standard axioms. If `sorryAx` appears in that list, or the build fails, the proof is not complete.
 
 The quick check uses only files in this repository. It recomputes 41.7 million prime residues, for primes between 1.6 × 10¹⁷ and 3.5 × 10¹⁸, with an independent sieve and recovers the weakest parity word, `0x0104130244420600`.
 
@@ -63,13 +89,13 @@ The idea fits in three steps. Each one is a theorem in [`lean/`](lean/).
 
 **1. One odd cell lowers a whole strip.** Suppose every cell in some stretch of a row is at most *h* + 1. A cell further down can only equal *h* + 1 if every ancestor in its window is 0 or *h* + 1. This is the parentage lemma of Chase, Hunter and Tao. So a single ancestor that is odd and at most *h* caps every descendant below it at *h*. [GilbreathCore.lean](lean/GilbreathCore.lean) · [TierAdvance.lean](lean/TierAdvance.lean)
 
-**2. Parity can be read from far away.** Mod 2, an absolute difference is an XOR. So the parity of the triangle is the elementary cellular automaton that XORs each cell with its right neighbour. After 2ᵏ rows, all the intermediate binomial coefficients are even, and a cell's parity is the XOR of just two inputs 2ᵏ apart. With a stride of q = 2⁴³, the parity of a cell 77,994,956,827,918,336 rows down is the XOR of 64 prime residues mod 4. No one has to build the triangle. [DyadicParity.lean](lean/DyadicParity.lean) · [RemoteRectangle.lean](lean/RemoteRectangle.lean)
+**2. Parity can be read from far away.** Mod 2, an absolute difference is an XOR. So the parity of the triangle is Rule 102, the elementary cellular automaton that XORs each cell with its right neighbour ([above](#the-rule-102-connection)). After 2ᵏ rows, all the intermediate binomial coefficients are even, and a cell's parity is the XOR of just two inputs 2ᵏ apart. With a stride of q = 2⁴³, the parity of a cell 77,994,956,827,918,336 rows down is the XOR of 64 prime residues mod 4. No one has to build the triangle. [DyadicParity.lean](lean/DyadicParity.lean) · [RemoteRectangle.lean](lean/RemoteRectangle.lean)
 
 **3. March the caps down tier by tier.** The largest prime gap below 4 × 10¹⁸ is 1,476. After normalising (halving), every height from row 2 on is at most 737. The proof lowers that cap one *tier* at a time, 736 times, across 10,178 *blocks* of length q − 64. Each step needs one odd cell inside a window of 64 consecutive positions. That gives 7,484,453 windows, and each needs at least one set bit in its 64-bit parity word. Once the cap reaches 1, the wall is 1 for good. [SponaugleGap1476.lean](lean/SponaugleGap1476.lean)
 
 ## What is proved, and what is computed
 
-The Lean theorem is a statement about an **arbitrary** sequence `a : Nat → Nat`. It says: if `a` satisfies the conditions in the structure `Arithmetic completeCensus a`, then the restored triangle has a 1 at the start of every row from 1 through 95,676,260,903,887,606. Applied to the primes, `a j = (p_j − 1)/2` with p₀ = 3. The conditions are numerical facts about the primes. Lean does not compute them. They come from these sources.
+The Lean theorem is a statement about an **arbitrary** sequence `a : Nat → Nat`. It says: if `a` satisfies the conditions in the structure `Arithmetic completeCensus a`, then the restored triangle has a 1 at the start of every row from 1 through 95,676,260,903,887,606. Applied to the primes, `a j = (p_j − 1)/2` with p₀ = 3. In short, Lean proves that the arithmetic facts imply the wall. The facts themselves are trusted inputs: Jeff Sponaugle's published computation, the published gap census and prime counts, and this project's own sieve results, each checked by the programs listed below. The conditions are numerical facts about the primes. Lean does not compute them. They come from these sources.
 
 | Condition in Lean | Where it comes from | How it is checked here |
 |---|---|---|
@@ -82,7 +108,7 @@ The [certificate](certificate/certificate.json) and its four evidence files reco
 
 ## Full replay
 
-The 10,800 prime-neighborhood shards are 887 MB and are not stored in git. Download [`gilbreath-census-shards.zip`](https://github.com/sudodotslashsteph/gilbreaths-wall-finite-proof-lean/releases/tag/census-4e18-v1) from the release (886,506,798 bytes, SHA-256 `796466767e38f2bbdc402d8535cc5fabb670b10a7815eca1524f72cc116b0e7a`). Unzip it in the repository root, which creates `shards/`. [`certificate/SHARDS.SHA256SUMS`](certificate/SHARDS.SHA256SUMS) lists every shard's digest. Then run
+The 10,800 prime-neighborhood shards are 887 MB and are not stored in git. Download [`gilbreath-census-shards.zip`](https://github.com/sudodotslashsteph/gilbreaths-wall-finite-proof-lean/releases/tag/census-4e18-v1) from the release (886,506,798 bytes, SHA-256 `796466767e38f2bbdc402d8535cc5fabb670b10a7815eca1524f72cc116b0e7a`). Unzip it in the repository root, which creates `shards/`. [`certificate/SHARDS.SHA256SUMS`](certificate/SHARDS.SHA256SUMS) lists every shard's digest. Then run the checks below.
 
 How long it takes, on one ordinary core:
 
@@ -119,7 +145,7 @@ This is a certificate, not a direct computation of the triangle. It starts from 
 - Vincent Granville, [arXiv:2607.04166](https://arxiv.org/abs/2607.04166): Gilbreath triangles of sieves.
 - T. Oliveira e Silva, S. Herzog and S. Pardi: the [prime gap census](https://sweet.ua.pt/tos/gaps.html) and [prime counts](https://sweet.ua.pt/tos/primes.html) to 4 × 10¹⁸.
 - Kim Walisch: [primecount](https://github.com/kimwalisch/primecount) and [primesieve](https://github.com/kimwalisch/primesieve).
-- Matt Parker, ["Gaps Between Prime Gaps - Numberphile"](https://www.youtube.com/watch?v=Iv293b0fy_o), Numberphile, YouTube, Dec 5 2026: the Rule 102 picture of the triangle (about 16 minutes in).
+- Matt Parker, ["Gaps Between Prime Gaps - Numberphile"](https://www.youtube.com/watch?v=Iv293b0fy_o), Numberphile, YouTube, Dec 5 2026: the Rule 102 picture of the triangle (about 15 minutes in).
 - OEIS [A393110](https://oeis.org/A393110): the depth G(π(10ⁿ)).
 
 ## Repository map
@@ -136,11 +162,21 @@ This is a certificate, not a direct computation of the triangle. It starts from 
 
 ## Credits
 
-**Steph Prime** (Old Well Labs, <steph@mishmesh.net>) led this work. Old Well Labs gave permission for its release. The work is Steph's own, and Old Well Labs does not own it.
+**Steph Prime** (Old Well Labs, <steph@mishmesh.net>) led this work. Old Well Labs gave permission for its release. The work is her own, and Old Well Labs does not own it.
 
 The computational campaign and the Lean development were carried out with **Astra**, an AI research collaborator (OpenAI Codex). Claude (Anthropic) reviewed the certificate, reran the replay and packaged this repository. Thanks to Jeff Sponaugle for publishing his data in a form that others can audit.
 
-Please cite this work with [`CITATION.cff`](CITATION.cff).
+Please cite this work with [`CITATION.cff`](CITATION.cff). In BibTeX:
+
+```bibtex
+@software{prime2026gilbreath,
+  author = {Prime, Steph},
+  title  = {Gilbreath's wall, checked through the primes below $4 \times 10^{18}$: a {Lean}-verified finite certificate},
+  year   = {2026},
+  url    = {https://github.com/sudodotslashsteph/gilbreaths-wall-finite-proof-lean},
+  note   = {Release census-4e18-v1}
+}
+```
 
 ## Licence
 
